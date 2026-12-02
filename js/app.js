@@ -1,5 +1,5 @@
 /**
- * CYBERPUNK SECURITY DOCS - MAIN APPLICATION CONTROLLER
+ * CYBERPUNK PENTEST DOCS - MAIN APPLICATION CONTROLLER
  * Orchestrates router, markdown loading, GitHub sync, HUD modals, and keyboard shortcuts.
  */
 
@@ -199,7 +199,7 @@ class CyberDocsApp {
       }
 
       // Update Document Page Title
-      document.title = `${docTitle} // CYBER//SEC`;
+      document.title = `${docTitle} // CYBER//PENTEST`;
 
       // Highlight Code Blocks with Prism
       if (typeof Prism !== 'undefined') {
@@ -442,7 +442,7 @@ class CyberDocsApp {
           window.githubService.config.repo = repo;
           window.githubService.config.branch = branch;
           window.githubService.cache.clear();
-          localStorage.setItem('cyber_repo_override', JSON.stringify({ owner, repo, branch }));
+          localStorage.setItem('cyber_repo_override_v2', JSON.stringify({ owner, repo, branch }));
           syncRepoLink();
 
           settingsModal.classList.remove('active');

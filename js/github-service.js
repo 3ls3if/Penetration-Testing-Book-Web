@@ -14,18 +14,14 @@ class GitHubService {
     this.isLoading = false;
     this.lastSynced = null;
 
-    // Load custom repo override if saved (ignore stale previous default repo)
-    const savedRepo = localStorage.getItem('cyber_repo_override');
+    // Load custom repo override if saved
+    const savedRepo = localStorage.getItem('cyber_repo_override_v2');
     if (savedRepo) {
       try {
         const parsed = JSON.parse(savedRepo);
-        if (parsed.owner === '3ls3if' && parsed.repo === 'sys-admin-book') {
-          localStorage.removeItem('cyber_repo_override');
-        } else {
-          this.config.owner = parsed.owner || this.config.owner;
-          this.config.repo = parsed.repo || this.config.repo;
-          this.config.branch = parsed.branch || this.config.branch;
-        }
+        this.config.owner = parsed.owner || this.config.owner;
+        this.config.repo = parsed.repo || this.config.repo;
+        this.config.branch = parsed.branch || this.config.branch;
       } catch (e) {}
     }
   }
@@ -106,12 +102,35 @@ class GitHubService {
     const stack = []; // [indent, node]
     const flatList = [];
     const docMap = new Map();
+    let currentSectionNode = null;
+    let sectionCounter = 0;
 
     const lineRegex = /^(\s*)\*\s+\[(.*?)\]\((.+)\)\s*$/;
+    const sectionRegex = /^#{2,}\s+(.+)$/;
 
     for (let i = 0; i < lines.length; i++) {
       const line = lines[i];
-      if (!line.trim() || line.startsWith('#')) continue;
+      const trimmed = line.trim();
+      if (!trimmed) continue;
+
+      // Handle ## Section Headings as collapsible virtual folders
+      const sectionMatch = trimmed.match(sectionRegex);
+      if (sectionMatch) {
+        const sectionTitle = sectionMatch[1].trim();
+        currentSectionNode = {
+          id: `section_${sectionCounter++}`,
+          title: sectionTitle,
+          path: '',
+          category: sectionTitle,
+          isSection: true,
+          children: []
+        };
+        tree.push(currentSectionNode);
+        stack.length = 0;
+        continue;
+      }
+
+      if (trimmed.startsWith('#')) continue;
 
       const match = line.match(lineRegex);
       if (!match) continue;
@@ -135,9 +154,15 @@ class GitHubService {
       }
 
       if (stack.length === 0) {
-        node.category = title;
-        node.parent = null;
-        tree.push(node);
+        if (currentSectionNode) {
+          node.category = currentSectionNode.title;
+          node.parent = null;
+          currentSectionNode.children.push(node);
+        } else {
+          node.category = title;
+          node.parent = null;
+          tree.push(node);
+        }
       } else {
         const parentNode = stack[stack.length - 1][1];
         // If README.md is used as a top-level book wrapper, treat its direct sections as categories
@@ -165,7 +190,8 @@ class GitHubService {
       docMap.set(node.path, flatItem);
     }
 
-    this.tree = tree;
+    // Remove any empty section headings that had no document links beneath them
+    this.tree = tree.filter(n => !n.isSection || (n.children && n.children.length > 0));
     this.flatDocs = flatList;
     this.docMap = docMap;
   }

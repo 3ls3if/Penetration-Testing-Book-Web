@@ -1,7 +1,7 @@
-# ⚡ CYBER//SEC v2.0
+# ⚡ CYBER//PENTEST v2.0
 ### Futuristic Anime Cyberpunk Documentation & Knowledge Graph Web App
 
-An awesome, high-performance static documentation viewer built specifically for **[3ls3if/Cybersecurity-Notes](https://github.com/3ls3if/Cybersecurity-Notes)**. It dynamically loads Markdown documentation directly from GitHub in realtime, renders GitBook features, visualizes document connections in an **Obsidian-style Connected Knowledge Graph**, and immerses the reader in a **Cyberpunk Anime HUD** with multiple themes and a background cyberpunk synthwave music player.
+An awesome, high-performance static documentation viewer built specifically for **[3ls3if/Penetration-Testing-Book](https://github.com/3ls3if/Penetration-Testing-Book)**. It dynamically loads Markdown documentation directly from GitHub in realtime, renders GitBook features, visualizes document connections in an **Obsidian-style Connected Knowledge Graph**, and immerses the reader in a **Cyberpunk Anime HUD** with multiple themes and a background cyberpunk synthwave music player.
 
 Designed to be hosted 100% free on **GitHub Pages** with zero build steps (pure HTML5, CSS3, and JavaScript).
 
@@ -73,7 +73,7 @@ The website now features a 100% client-side, zero-server Sysadmin Utilities suit
 │   └── app.js                  # Main controller, router & keyboard shortcuts
 └── assets/
     ├── fallback-summary.md     # Bundled snapshot of SUMMARY.md
-    └── fallback-summary.json   # Pre-indexed JSON tree of 684 documents
+    └── fallback-summary.json   # Pre-indexed JSON tree of 71 documents
 ```
 
 

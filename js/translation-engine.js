@@ -16,8 +16,8 @@ class CyberTranslationEngine {
     // Comprehensive UI Localization Dictionary
     this.i18n = {
       en: {
-        brandSub: '// サイバーセキュリティ // NEURAL ARCHIVE',
-        searchPlaceholder: '[CTRL+K] Search 680+ docs...',
+        brandSub: '// ペネトレーションテスト // NEURAL ARCHIVE',
+        searchPlaceholder: '[CTRL+K] Search 70+ docs...',
         tabDocs: '// ALL DOCS',
         tabBookmarks: '// BOOKMARKS',
         btnExpand: '+ EXPAND ALL',
@@ -48,8 +48,8 @@ class CyberTranslationEngine {
         statusDocsLoaded: 'DOCS LOADED'
       },
       as: {
-        brandSub: '// ছাইবাৰ সুৰক্ষা // নিউৰেল আৰ্কাইভ (অসম)',
-        searchPlaceholder: '[CTRL+K] ৬৮০+ নথি সন্ধান কৰক...',
+        brandSub: '// পেনেট্ৰেচন টেষ্টিং // নিউৰেল আৰ্কাইভ (অসম)',
+        searchPlaceholder: '[CTRL+K] ৭০+ নথি সন্ধান কৰক...',
         tabDocs: '// সকলো নথি',
         tabBookmarks: '// বুকমাৰ্কসমূহ',
         btnExpand: '+ সকলো বিস্তাৰ',
@@ -80,8 +80,8 @@ class CyberTranslationEngine {
         statusDocsLoaded: 'নথি সংগ্ৰহ'
       },
       zh: {
-        brandSub: '// 网络安全 // 神经网络档案',
-        searchPlaceholder: '[CTRL+K] 搜索 680+ 篇安全文档...',
+        brandSub: '// 渗透测试手册 // 神经网络档案',
+        searchPlaceholder: '[CTRL+K] 搜索 70+ 篇渗透测试文档...',
         tabDocs: '// 全部文档',
         tabBookmarks: '// 我的书签',
         btnExpand: '+ 展开全部',
@@ -112,8 +112,8 @@ class CyberTranslationEngine {
         statusDocsLoaded: '篇文档已加载'
       },
       ja: {
-        brandSub: '// サイバーセキュリティ // ニューラルアーカイブ',
-        searchPlaceholder: '[CTRL+K] 680件以上の技術文書を検索...',
+        brandSub: '// ペネトレーションテスト // ニューラルアーカイブ',
+        searchPlaceholder: '[CTRL+K] 70件以上の技術文書を検索...',
         tabDocs: '// すべての文書',
         tabBookmarks: '// ブックマーク',
         btnExpand: '+ すべて展開',

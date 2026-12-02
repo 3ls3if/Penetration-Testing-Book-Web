@@ -1,5 +1,5 @@
 /**
- * CYBERPUNK SECURITY DOCS ENGINE - CONFIGURATION
+ * CYBERPUNK PENTEST DOCS ENGINE - CONFIGURATION
  * Central configuration for GitHub repository data, themes, and audio player.
  */
 
@@ -7,7 +7,7 @@ window.CYBER_CONFIG = {
   // Target GitHub Repository containing Markdown docs
   github: {
     owner: '3ls3if',
-    repo: 'Cybersecurity-Notes',
+    repo: 'Penetration-Testing-Book',
     branch: 'main',
     summaryFile: 'SUMMARY.md',
     // Fallback files bundled in repository
@@ -225,12 +225,22 @@ window.CYBER_CONFIG = {
 
   // Category Color Palette for Knowledge Graph & Badges
   categoryColors: {
-    '👽 CS && PEN-TESTING BOOK': '#00f3ff',
-    '🦹 REAL WORLD && CTF': '#ff007f',
-    '🦸 MISCELLANEOUS': '#ffb700',
-    '🧛‍♂️ ADVANCED PERSISTENT THREATS - RESEARCH': '#ff003c',
-    '👾 THREAT HUNTING - RESEARCH': '#00ff66',
-    '🦅 CISA - INCIDENT RESPONSE PLAYBOOK': '#4cc9f0',
+    '📘 PENETRATION TESTING BOOK': '#00f3ff',
+    '☮️ PENTESTING PROCESS': '#00ff66',
+    '🪟 Windows Privilege Escalation': '#00d0ff',
+    '🐧 Linux Privilege Escalation': '#ffaa00',
+    '🐧 Linux Exploit Development Tools': '#ffd166',
+    '🕸️ Web Application Pentesting': '#ff007f',
+    '🔁 Reverse Engineering': '#9d4edd',
+    '🦹‍♂️ Network Pentesting 101': '#4cc9f0',
+    '🔅 Internet of Things': '#00ffa6',
+    '🚔 Automotive Pentesting': '#ff5e00',
+    '🗳️ Container Pentesting': '#00b4d8',
+    '🌆 SMART CITY PENTESTING': '#b5179e',
+    '🪦 ACTIVE DIRECTORY PENTESTING': '#ff003c',
+    '☄️ Command and Control': '#f72585',
+    '🦋 PENTESTING CISCO DEVICES': '#38b000',
+    'RED TEAMING': '#e63946',
     'General': '#00f3ff'
   },
 

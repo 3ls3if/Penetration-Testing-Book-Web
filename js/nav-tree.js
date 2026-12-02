@@ -105,8 +105,16 @@ class NavTree {
     const categoryColor = window.CYBER_CONFIG.getCategoryColor(node.category);
 
     if (hasChildren) {
+      const directLinkHtml = node.path ? `
+            <a href="#/${node.path}" class="node-direct-link" title="Open section index" onclick="event.stopPropagation();">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <line x1="10" y1="14" x2="21" y2="3"></line>
+              </svg>
+            </a>` : '';
       return `
-        <li class="cyber-tree-node folder collapsed" data-path="${node.path}">
+        <li class="cyber-tree-node folder collapsed" ${node.path ? `data-path="${node.path}"` : ''}>
           <div class="node-row" onclick="window.navTree.toggleFolder(this, event)">
             <span class="folder-caret">
               <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -129,13 +137,7 @@ class NavTree {
             </span>
             <span class="node-title">${node.title}</span>
             <span class="node-badge" style="border-color:${categoryColor}44; color:${categoryColor}">${node.children.length}</span>
-            <a href="#/${node.path}" class="node-direct-link" title="Open section index" onclick="event.stopPropagation();">
-              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                <polyline points="15 3 21 3 21 9"></polyline>
-                <line x1="10" y1="14" x2="21" y2="3"></line>
-              </svg>
-            </a>
+            ${directLinkHtml}
           </div>
           <ul class="node-children">
             ${node.children.map(child => this.renderNode(child, depth + 1)).join('')}

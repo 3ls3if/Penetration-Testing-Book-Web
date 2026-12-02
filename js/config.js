@@ -1,5 +1,5 @@
 /**
- * CYBERPUNK SYSADMIN DOCS ENGINE - CONFIGURATION
+ * CYBERPUNK SECURITY DOCS ENGINE - CONFIGURATION
  * Central configuration for GitHub repository data, themes, and audio player.
  */
 
@@ -7,7 +7,7 @@ window.CYBER_CONFIG = {
   // Target GitHub Repository containing Markdown docs
   github: {
     owner: '3ls3if',
-    repo: 'sys-admin-book',
+    repo: 'Cybersecurity-Notes',
     branch: 'main',
     summaryFile: 'SUMMARY.md',
     // Fallback files bundled in repository
@@ -225,34 +225,30 @@ window.CYBER_CONFIG = {
 
   // Category Color Palette for Knowledge Graph & Badges
   categoryColors: {
-    'Tech Consultancy': '#00f3ff',
-    'Hardware/Physical Machines': '#ffb000',
-    'System Configuration': '#00ff66',
-    'Windows Server': '#00d0ff',
-    'Linux Servers': '#ffaa00',
-    'Containers': '#00ffa6',
-    'Control Panels': '#ff007f',
-    'Virtualization': '#b5179e',
-    'Web Servers and WAFs': '#ff003c',
-    'VPNs and Proxy Servers': '#4cc9f0',
-    'Database Servers': '#f72585',
-    'CDN Servers': '#7209b7',
-    'Web Dev Stacks': '#3a0ca3',
-    'IT Ticketing Systems': '#4361ee',
-    'AWS Environment': '#ff9900',
-    'Git/GitHub': '#f05032',
-    'Azure Environment': '#0078d4',
-    'Backup and Security': '#ff0055',
-    'Email and Office 365': '#d83b01',
-    'Firewalls and Access Points': '#e63946',
-    'Networking': '#2a9d8f',
-    'Migration': '#e76f51',
-    'Monitoring': '#80ed99',
-    'Data Center': '#57cc99',
-    'IT Auditing': '#38b000',
-    'Load Balancers': '#0077b6',
-    'Other Technologies': '#9d4edd',
-    'Certifications': '#ffd166',
+    '👽 CS && PEN-TESTING BOOK': '#00f3ff',
+    '🦹 REAL WORLD && CTF': '#ff007f',
+    '🦸 MISCELLANEOUS': '#ffb700',
+    '🧛‍♂️ ADVANCED PERSISTENT THREATS - RESEARCH': '#ff003c',
+    '👾 THREAT HUNTING - RESEARCH': '#00ff66',
+    '🦅 CISA - INCIDENT RESPONSE PLAYBOOK': '#4cc9f0',
     'General': '#00f3ff'
+  },
+
+  categoryPalette: [
+    '#00f3ff', '#ff007f', '#00ff66', '#ffb700', '#ff003c',
+    '#b5179e', '#4cc9f0', '#f72585', '#00ffa6', '#ff8800',
+    '#9d4edd', '#ffd166', '#38b000', '#00b4d8', '#e63946'
+  ],
+
+  getCategoryColor: function(category) {
+    if (!category) return '#00f3ff';
+    if (this.categoryColors[category]) return this.categoryColors[category];
+    let hash = 0;
+    for (let i = 0; i < category.length; i++) {
+      hash = ((hash << 5) - hash) + category.charCodeAt(i);
+      hash |= 0;
+    }
+    const idx = Math.abs(hash) % this.categoryPalette.length;
+    return this.categoryPalette[idx];
   }
 };

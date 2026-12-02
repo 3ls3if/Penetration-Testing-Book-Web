@@ -1,5 +1,5 @@
 /**
- * CYBERPUNK SYSADMIN DOCS - MAIN APPLICATION CONTROLLER
+ * CYBERPUNK SECURITY DOCS - MAIN APPLICATION CONTROLLER
  * Orchestrates router, markdown loading, GitHub sync, HUD modals, and keyboard shortcuts.
  */
 
@@ -186,7 +186,7 @@ class CyberDocsApp {
       }
       if (badgeEl) {
         badgeEl.textContent = `// ${docCategory.toUpperCase()}`;
-        const catColor = window.CYBER_CONFIG.categoryColors[docCategory] || 'var(--primary)';
+        const catColor = window.CYBER_CONFIG.getCategoryColor(docCategory);
         badgeEl.style.borderColor = `${catColor}66`;
         badgeEl.style.color = catColor;
       }
@@ -199,7 +199,7 @@ class CyberDocsApp {
       }
 
       // Update Document Page Title
-      document.title = `${docTitle} // CYBERPUNK SYSADMIN`;
+      document.title = `${docTitle} // CYBER//SEC`;
 
       // Highlight Code Blocks with Prism
       if (typeof Prism !== 'undefined') {
@@ -407,6 +407,14 @@ class CyberDocsApp {
     const settingsModal = document.getElementById('cyber-settings-modal');
     const settingsCloseBtn = document.getElementById('btn-close-settings');
     const settingsSaveBtn = document.getElementById('btn-save-settings');
+    const repoLinkBtn = document.getElementById('btn-github-repo');
+
+    const syncRepoLink = () => {
+      if (repoLinkBtn) {
+        repoLinkBtn.href = `https://github.com/${window.githubService.config.owner}/${window.githubService.config.repo}`;
+      }
+    };
+    syncRepoLink();
 
     if (settingsBtn && settingsModal) {
       settingsBtn.addEventListener('click', () => {
@@ -433,13 +441,20 @@ class CyberDocsApp {
           window.githubService.config.owner = owner;
           window.githubService.config.repo = repo;
           window.githubService.config.branch = branch;
+          window.githubService.cache.clear();
           localStorage.setItem('cyber_repo_override', JSON.stringify({ owner, repo, branch }));
+          syncRepoLink();
 
           settingsModal.classList.remove('active');
           if (window.cyberSFX) window.cyberSFX.playConfirm();
           this.showToast('[SYSTEM] Repository configured. Reloading...', 'success');
           await this.loadDocsIndex(true);
-          window.location.hash = '#/README.md';
+          this.currentDocPath = null;
+          if (window.location.hash === '#/README.md') {
+            await this.handleRoute();
+          } else {
+            window.location.hash = '#/README.md';
+          }
         }
       });
     }

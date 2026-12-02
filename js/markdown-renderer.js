@@ -72,6 +72,15 @@ class MarkdownRenderer {
       </div>`;
     });
 
+    // 3b. Parse GitBook embeds & widget tags
+    processed = processed.replace(/\{%\s*embed\s+url=["']([^"']+)["'][^%]*%\}([\s\S]*?\{%\s*endembed\s*%\})?/g, (match, url) => {
+      return `\n<div class="cyber-callout cyber-callout-info"><div class="cyber-callout-header"><span class="callout-icon">🔗</span><span class="callout-title">EXTERNAL RESOURCE</span></div><div class="cyber-callout-body"><a href="${url}" target="_blank" rel="noopener noreferrer" class="cyber-external-link">${url}</a></div></div>\n`;
+    });
+    processed = processed.replace(/\{%\s*content-ref\s+url=["']([^"']+)["']\s*%\}([\s\S]*?)\{%\s*endcontent-ref\s*%\}/g, (match, url, inner) => {
+      return inner.trim() || `[${url}](${url})`;
+    });
+    processed = processed.replace(/\{%\s*@[^%]*%\}/g, '');
+
     // 4. Resolve GitBook <figure><img src="..."> <figcaption>...</figcaption></figure>
     processed = processed.replace(/<figure>([\s\S]*?)<\/figure>/g, (match, inner) => {
       return `<div class="cyber-figure">${inner}</div>`;
@@ -99,9 +108,10 @@ class MarkdownRenderer {
         return `<a href="${cleanTarget}" target="_blank" rel="noopener noreferrer" class="cyber-external-link">${text} <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>`;
       }
 
-      // If linking to a markdown file, route it internally via SPA hash
-      if (cleanTarget.endsWith('.md')) {
-        const resolvedPath = window.githubService.resolveRelativePath(activeDocPath, cleanTarget);
+      // If linking to a markdown file (with optional #anchor), route it internally via SPA hash
+      const mdTarget = cleanTarget.split('#')[0];
+      if (mdTarget.endsWith('.md')) {
+        const resolvedPath = window.githubService.resolveRelativePath(activeDocPath, mdTarget);
         return `<a href="#/${resolvedPath}" class="cyber-internal-link" onclick="if(window.cyberSFX) window.cyberSFX.playClick();">${text}</a>`;
       }
 

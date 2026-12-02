@@ -14,14 +14,18 @@ class GitHubService {
     this.isLoading = false;
     this.lastSynced = null;
 
-    // Load custom repo override if saved
+    // Load custom repo override if saved (ignore stale previous default repo)
     const savedRepo = localStorage.getItem('cyber_repo_override');
     if (savedRepo) {
       try {
         const parsed = JSON.parse(savedRepo);
-        this.config.owner = parsed.owner || this.config.owner;
-        this.config.repo = parsed.repo || this.config.repo;
-        this.config.branch = parsed.branch || this.config.branch;
+        if (parsed.owner === '3ls3if' && parsed.repo === 'sys-admin-book') {
+          localStorage.removeItem('cyber_repo_override');
+        } else {
+          this.config.owner = parsed.owner || this.config.owner;
+          this.config.repo = parsed.repo || this.config.repo;
+          this.config.branch = parsed.branch || this.config.branch;
+        }
       } catch (e) {}
     }
   }
@@ -136,7 +140,12 @@ class GitHubService {
         tree.push(node);
       } else {
         const parentNode = stack[stack.length - 1][1];
-        node.category = parentNode.category || parentNode.title;
+        // If README.md is used as a top-level book wrapper, treat its direct sections as categories
+        if (stack.length === 1 && parentNode.path === 'README.md') {
+          node.category = title;
+        } else {
+          node.category = parentNode.category || parentNode.title;
+        }
         node.parent = parentNode.path;
         parentNode.children.push(node);
       }

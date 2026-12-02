@@ -102,7 +102,7 @@ class NavTree {
   renderNode(node, depth) {
     const hasChildren = node.children && node.children.length > 0;
     const isBookmark = this.isBookmarked(node.path);
-    const categoryColor = window.CYBER_CONFIG.categoryColors[node.category] || 'var(--primary)';
+    const categoryColor = window.CYBER_CONFIG.getCategoryColor(node.category);
 
     if (hasChildren) {
       return `
@@ -195,7 +195,7 @@ class NavTree {
     let html = `<div class="cyber-search-results-header">// QUERY RESULTS: ${matches.length} MATCHES</div><ul class="cyber-search-list">`;
     matches.forEach(d => {
       const highlightedTitle = this.highlightMatch(d.title, q);
-      const categoryColor = window.CYBER_CONFIG.categoryColors[d.category] || 'var(--primary)';
+      const categoryColor = window.CYBER_CONFIG.getCategoryColor(d.category);
       html += `
         <li class="cyber-search-item ${this.activeDocPath === d.path ? 'active' : ''}">
           <a href="#/${d.path}" onclick="if(window.cyberSFX) window.cyberSFX.playClick();">
@@ -263,7 +263,7 @@ class NavTree {
 
     let html = `<div class="cyber-search-results-header">// SAVED BOOKMARKS (${this.bookmarks.length})</div><ul class="cyber-bookmarks-list">`;
     this.bookmarks.forEach(b => {
-      const categoryColor = window.CYBER_CONFIG.categoryColors[b.category] || 'var(--primary)';
+      const categoryColor = window.CYBER_CONFIG.getCategoryColor(b.category);
       html += `
         <li class="cyber-bookmark-item ${this.activeDocPath === b.path ? 'active' : ''}">
           <a href="#/${b.path}" class="bookmark-link" onclick="if(window.cyberSFX) window.cyberSFX.playClick();">

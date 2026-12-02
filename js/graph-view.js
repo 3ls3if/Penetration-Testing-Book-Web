@@ -174,7 +174,7 @@ class ConnectedDocsGraph {
           category: cat,
           isHub: true,
           radius: 12,
-          color: window.CYBER_CONFIG.categoryColors[cat] || '#00f3ff',
+          color: window.CYBER_CONFIG.getCategoryColor(cat),
           x: (Math.random() - 0.5) * 500,
           y: (Math.random() - 0.5) * 500,
           vx: 0,
@@ -200,7 +200,7 @@ class ConnectedDocsGraph {
         isHub: false,
         isCurrent: isCurrent,
         radius: isCurrent ? 8 : (doc.depth === 0 ? 6 : 4),
-        color: window.CYBER_CONFIG.categoryColors[cat] || '#00f3ff',
+        color: window.CYBER_CONFIG.getCategoryColor(cat),
         x: (hub ? hub.x : 0) + (Math.random() - 0.5) * 120,
         y: (hub ? hub.y : 0) + (Math.random() - 0.5) * 120,
         vx: 0,
@@ -483,7 +483,7 @@ class ConnectedDocsGraph {
     tooltip.style.left = `${x + 15}px`;
     tooltip.style.top = `${y + 15}px`;
 
-    const categoryColor = window.CYBER_CONFIG.categoryColors[node.category] || 'var(--primary)';
+    const categoryColor = window.CYBER_CONFIG.getCategoryColor(node.category);
     tooltip.innerHTML = `
       <div class="tooltip-header" style="color: ${categoryColor}">// ${node.isHub ? 'CLUSTER HUB' : node.category}</div>
       <div class="tooltip-title">${node.title}</div>
